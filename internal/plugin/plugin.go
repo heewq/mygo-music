@@ -126,6 +126,9 @@ func (ps Programs) Allows(dir, command string) bool {
 type Manifest struct {
 	music.Info
 	Main string `json:"main,omitempty"`
+	// Icon is a picture of the plugin in its folder, PNG, JPEG or WebP, which
+	// the Plugins page shows: square, at least 120 pixels across.
+	Icon string `json:"icon,omitempty"`
 	// MinAppVersion is the oldest version of the app the plugin works with,
 	// such as 0.1.8. An older one won't install it, or load it.
 	MinAppVersion  string           `json:"minAppVersion,omitempty"`
@@ -652,6 +655,10 @@ func (p *Plugin) Info() music.Info {
 	info.Settings = slices.Clone(info.Settings)
 	for i, st := range info.Settings {
 		info.Settings[i].Label, info.Settings[i].Help = p.t(st.Label), p.t(st.Help)
+		info.Settings[i].Options = slices.Clone(st.Options)
+		for j, option := range st.Options {
+			info.Settings[i].Options[j].Label = p.t(option.Label)
+		}
 	}
 	info.Navigation = slices.Clone(info.Navigation)
 	for i, n := range info.Navigation {
